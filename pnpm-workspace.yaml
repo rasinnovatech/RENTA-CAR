@@ -1,3 +1,4 @@
+# pnpm 12 reads allowBuilds; pnpm 10 (Vercel's default) reads onlyBuiltDependencies.
 allowBuilds:
   "@parcel/watcher": true
   "@prisma/client": true
@@ -7,3 +8,12 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
+onlyBuiltDependencies:
+  - "@parcel/watcher"
+  - "@prisma/client"
+  - "@prisma/engines"
+  - "@swc/core"
+  - esbuild
+  - prisma
+  - sharp
+  - unrs-resolver
