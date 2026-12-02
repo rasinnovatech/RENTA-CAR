@@ -1,0 +1,325 @@
+{
+  "brand": { "name": "Rahguzar" },
+  "common": {
+    "soon": "Coming soon",
+    "demoNote": "This is a demo build. Nothing you enter here is saved or sent.",
+    "seeAll": "See all cars",
+    "back": "Back"
+  },
+  "nav": {
+    "label": "Main",
+    "fleet": "Fleet",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "feedback": "Feedback",
+    "book": "Book a car",
+    "menu": "Menu"
+  },
+  "cta": {
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappPrefill": "Hello Rahguzar, I would like to rent a car in Karachi.",
+    "call": "Call us",
+    "bookCar": "Book this car"
+  },
+  "hero": {
+    "tagline": "Your journey, our responsibility.",
+    "title": "Rent a car in Karachi, with or without a driver.",
+    "body": "Well-kept cars. See the full price before you book, pay a small advance, and the rest at pickup.",
+    "photoSoon": "Photography coming after our shoot"
+  },
+  "ticket": {
+    "pickup": "Pick-up date",
+    "return": "Return date",
+    "tripType": "Trip type",
+    "self": "Self-drive",
+    "driver": "With driver",
+    "location": "Pick-up location",
+    "cta": "Check availability",
+    "dateError": "The return date must be on or after the pick-up date."
+  },
+  "areas": {
+    "airport": "Jinnah Airport",
+    "clifton": "Clifton",
+    "dha": "DHA",
+    "gulshan": "Gulshan-e-Iqbal",
+    "pechs": "PECHS",
+    "other": "Other address"
+  },
+  "category": {
+    "hatchback": "Hatchback",
+    "sedan": "Sedan",
+    "suv": "SUV",
+    "van": "Van",
+    "coaster": "Coaster",
+    "pickup": "Pickup",
+    "convertible": "Convertible"
+  },
+  "car": {
+    "seats": "seats",
+    "bags": "bags",
+    "from": "from",
+    "perDay": "per day",
+    "forDates": "for your dates",
+    "driverOnly": "With driver only",
+    "autoShort": "AUTO",
+    "manualShort": "MANUAL",
+    "view": "View car",
+    "available": "Available for these dates",
+    "calendar": "Availability calendar",
+    "calendarNote": "Live availability calendar for each car.",
+    "specs": "Specs",
+    "year": "Model year",
+    "colour": "Colour",
+    "transmission": "Transmission",
+    "automatic": "Automatic",
+    "manual": "Manual",
+    "fuel": "Fuel",
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "prices": "Prices",
+    "selfDaily": "Self-drive, per day",
+    "driverDaily": "With driver, per day (12-hour duty in Karachi)",
+    "airport": "Airport transfer, flat",
+    "deposit": "Refundable deposit (self-drive)",
+    "yourTrip": "Your trip",
+    "days": "Days",
+    "rental": "Rental",
+    "total": "Total",
+    "advance": "Advance to pay",
+    "balance": "Balance at pickup",
+    "depositNote": "Deposit, returned after the trip"
+  },
+  "fleet": {
+    "title": "Our fleet",
+    "intro": "Every car looked after. Prices below are shown before you book.",
+    "tripType": "Trip type",
+    "category": "Category",
+    "seats": "Seats",
+    "all": "All",
+    "sort": "Sort",
+    "sortAsc": "Price, low to high",
+    "sortDesc": "Price, high to low",
+    "sortSeats": "Seats",
+    "empty": "No car matches all of these filters. Try removing one, or message us and we will find one.",
+    "clear": "Clear filters",
+    "seats7": "7 or more",
+    "seats12": "12 or more"
+  },
+  "home": {
+    "fleetTitle": "Every car looked after.",
+    "waysTitle": "Drive it yourself, or sit back.",
+    "selfTitle": "Self-drive",
+    "selfBody": "You drive. Best for weekends and getting around the city on your own time.",
+    "selfNeed": "Bring your CNIC and driving licence. Minimum age 23.",
+    "driverTitle": "With driver",
+    "driverBody": "A vetted driver takes the wheel for a 12-hour duty within Karachi.",
+    "driverNeed": "Bring your CNIC. Overseas visitors can use a passport.",
+    "startingAt": "From",
+    "occasionsTitle": "Four ways people use us",
+    "stepsTitle": "How booking works",
+    "step1": "Choose your car and dates.",
+    "step2": "Upload your CNIC, and your licence for self-drive.",
+    "step3": "Pay the advance, or choose cash on pickup.",
+    "step4": "We confirm on WhatsApp and the car arrives.",
+    "faqTitle": "Questions",
+    "closeTitle": "Need a car today?",
+    "closeBody": "Message us on WhatsApp and we will get back to you during working hours."
+  },
+  "services": {
+    "airport-transfer": {
+      "title": "Airport transfer",
+      "short": "Jinnah International to any address in Karachi.",
+      "lead": "A car and driver waiting when you land, at a fixed fare you see before you book.",
+      "points": [
+        "Driver waits at arrivals with a name board.",
+        "We track your flight, so a late landing does not cost you waiting time.",
+        "One flat fare to any address in Karachi.",
+        "Return leg can be booked together."
+      ]
+    },
+    "wedding-cars": {
+      "title": "Wedding and baraat",
+      "short": "Cars with drivers for mehndi, baraat, walima and nikah.",
+      "lead": "Book a car for a six-hour block. Most baraat bookings run from the groom's house to the hall and back.",
+      "points": [
+        "Six-hour block with driver.",
+        "Optional decoration with fresh flower strings.",
+        "Matching cars for the family, where we can.",
+        "Coaster available for guests."
+      ]
+    },
+    "with-driver": {
+      "title": "With driver",
+      "short": "A vetted driver for a 12-hour duty in Karachi.",
+      "lead": "Sit back while one of our drivers handles traffic, parking and the route.",
+      "points": [
+        "12-hour duty within Karachi.",
+        "Overtime charged per extra hour.",
+        "Pick-up from DHA, Clifton, Gulshan, PECHS and the airport.",
+        "Drivers speak Urdu and English."
+      ]
+    },
+    "self-drive": {
+      "title": "Self-drive",
+      "short": "Hatchbacks and sedans you drive yourself.",
+      "lead": "A clean car, a clear daily rate and a refundable deposit.",
+      "points": [
+        "CNIC and driving licence required.",
+        "Minimum age 23.",
+        "Daily kilometre limit, with extra kilometres charged on return.",
+        "Refundable security deposit."
+      ]
+    },
+    "outstation": {
+      "title": "Outstation trips",
+      "short": "From Karachi to Hyderabad, Thatta, Kund Malir and beyond.",
+      "lead": "Trips leave from Karachi with a driver, priced per day plus the driver's night allowance.",
+      "points": [
+        "Hyderabad, Thatta and Makli, Gorakh Hill, Kund Malir.",
+        "With driver only.",
+        "Per-day rate plus night allowance.",
+        "Tell us your route and we will quote it."
+      ]
+    },
+    "monthly": {
+      "title": "Monthly rental",
+      "short": "A car for a month, with an invoice for your company.",
+      "lead": "For professionals and companies who need a car every day.",
+      "points": [
+        "30-day rate, quoted per car.",
+        "Corporate invoice with NTN.",
+        "Self-drive or with driver.",
+        "Request a quote and we will call you."
+      ]
+    },
+    "includes": "What is included",
+    "bookNow": "Book this service",
+    "packages": "Packages and online booking for this service",
+    "otherServices": "Other services"
+  },
+  "faq": [
+    {
+      "q": "What do I need to rent a car?",
+      "a": "A CNIC for every booking, and a driving licence for self-drive."
+    },
+    {
+      "q": "Is fuel included?",
+      "a": "With a driver it depends on the car, and the car page says so. For self-drive you get the car with a level of fuel and return it at the same level."
+    },
+    {
+      "q": "How much advance do I pay?",
+      "a": "A quarter of the total, or Rs 2,000 if that is more. The rest is paid at pickup."
+    },
+    { "q": "Can I cancel?", "a": "Yes. We will share the cancellation policy before you pay." },
+    {
+      "q": "Do you deliver the car to my home?",
+      "a": "Yes, within Karachi. Choose your area when you book."
+    },
+    {
+      "q": "Can I take the car outside Karachi?",
+      "a": "With a driver, yes, as an outstation trip. Self-drive outside Karachi needs our approval first."
+    },
+    {
+      "q": "What if the car breaks down?",
+      "a": "Call us and we will send a replacement car or refund the unused time."
+    },
+    {
+      "q": "Do your drivers speak English?",
+      "a": "Yes. Tell us your language in the booking notes."
+    }
+  ],
+  "book": {
+    "title": "Book a car",
+    "car": "Car",
+    "tripType": "Trip type",
+    "self": "Self-drive",
+    "driver": "With driver",
+    "pickup": "Pick-up date",
+    "return": "Return date",
+    "area": "Pick-up location",
+    "address": "Pick-up address",
+    "details": "Your details",
+    "name": "Full name (as on CNIC)",
+    "phone": "Mobile number",
+    "cnic": "CNIC number",
+    "cnicHint": "We keep only the last 4 digits.",
+    "age": "I am 23 or older and hold a valid driving licence.",
+    "documents": "Documents",
+    "documentsNote": "Uploading your CNIC and licence photos",
+    "payment": "Payment",
+    "jazzcash": "Pay advance with JazzCash",
+    "easypaisa": "Pay advance with EasyPaisa",
+    "cash": "Pay on pickup (cash)",
+    "terms": "I have read the rental terms.",
+    "submit": "Confirm booking request",
+    "ledger": "Price",
+    "errName": "Enter your full name.",
+    "errPhone": "Enter a Pakistani mobile number, for example 0300 1234567.",
+    "errCnic": "Enter your 13-digit CNIC, for example 42101-1234567-1.",
+    "errAge": "Self-drive is available from age 23. You can still book this car with a driver.",
+    "errAddress": "Enter the pick-up address.",
+    "errTerms": "Please accept the rental terms.",
+    "errSelf": "This car is only available with a driver.",
+    "doneTitle": "Booking received. Reference",
+    "doneBody": "We will check your details and confirm on WhatsApp during working hours.",
+    "confirmWhatsapp": "Send this reference on WhatsApp",
+    "another": "Make another booking"
+  },
+  "about": {
+    "title": "About Rahguzar",
+    "story": "Who we are",
+    "storyBody": "Rahguzar is a car rental business in Karachi. Our story, who runs it and since when, will be written with the owner.",
+    "care": "How we look after the cars",
+    "careBody": "Every car is cleaned between bookings and serviced on a schedule. We will list the exact intervals once confirmed.",
+    "drivers": "Our drivers",
+    "driversBody": "Drivers are vetted before they drive for us. Details on vetting will be added once confirmed.",
+    "where": "Where we pick up",
+    "whereBody": "Jinnah Airport, Clifton, DHA, Gulshan-e-Iqbal, PECHS, North Nazimabad, Bahadurabad, Gulistan-e-Jauhar and Saddar."
+  },
+  "contact": {
+    "title": "Talk to us",
+    "whatsapp": "WhatsApp",
+    "phone": "Phone",
+    "address": "Office",
+    "hours": "Working hours",
+    "pending": "To be announced",
+    "name": "Name",
+    "message": "Message",
+    "send": "Send message",
+    "sent": "Message sent. We will call or WhatsApp you within working hours.",
+    "errPhone": "Enter a Pakistani mobile number, for example 0300 1234567.",
+    "errName": "Enter your name.",
+    "errMessage": "Write a short message."
+  },
+  "feedback": {
+    "title": "How was your trip?",
+    "intro": "Reviews are read by the owner and published with permission.",
+    "rating": "Rating",
+    "ratingLabels": ["Poor", "Fair", "Good", "Very good", "Excellent"],
+    "review": "Your review",
+    "consent": "You may publish my first name and review on the website.",
+    "send": "Send review",
+    "sent": "Thank you. Your review will appear after we check it.",
+    "errReview": "Write at least 20 characters.",
+    "errRating": "Choose a rating.",
+    "none": "No reviews have been published yet."
+  },
+  "policies": {
+    "rental-terms": { "title": "Rental terms" },
+    "privacy": { "title": "Privacy" },
+    "body": "The full text will be added with the owner's confirmed terms. Until then, please ask us on WhatsApp."
+  },
+  "footer": {
+    "about": "Car rental in Karachi, with or without a driver.",
+    "links": "Footer",
+    "terms": "Rental terms",
+    "privacy": "Privacy",
+    "city": "Karachi, Pakistan",
+    "copyright": "© 2026 Rahguzar Rent a Car, Karachi."
+  },
+  "notFound": {
+    "title": "This page took a wrong turn.",
+    "body": "Try the fleet, or message us and we will help."
+  }
+}

@@ -1,0 +1,36 @@
+/* THE design tokens. Primitives are named for the material; components use the semantic aliases only. */
+:root {
+  --c-mangrove-900: #0b3b30;
+  --c-mangrove-700: #14584a;
+  --c-mangrove-100: #dce8e2;
+  --c-brass-600: #a87a2e;
+  --c-brass-200: #ead9b5;
+  --c-limestone-50: #f3f4f0;
+  --c-paper: #ffffff;
+  --c-ink-900: #16201d;
+  --c-ink-600: #4a5652;
+  --c-ink-300: #b9c1bd;
+  --c-madder-700: #9c2f24;
+  --c-indigo-800: #23305a;
+  --c-whatsapp: #1f7a4d;
+
+  --bg: var(--c-limestone-50);
+  --surface: var(--c-paper);
+  --text: var(--c-ink-900);
+  --text-muted: var(--c-ink-600);
+  --line: var(--c-ink-300);
+  --brand: var(--c-mangrove-900);
+  --brand-hover: var(--c-mangrove-700);
+  --accent: var(--c-brass-600);
+  --danger: var(--c-madder-700);
+  --info: var(--c-indigo-800);
+  --success: var(--c-mangrove-700);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  --scrim: linear-gradient(to top, rgba(11, 59, 48, 0.72), transparent);
+}

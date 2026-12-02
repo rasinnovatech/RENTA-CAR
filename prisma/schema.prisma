@@ -1,0 +1,361 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  MANAGER
+  STAFF
+}
+enum Category {
+  HATCHBACK
+  SEDAN
+  SUV
+  VAN
+  COASTER
+}
+enum Transmission {
+  AUTOMATIC
+  MANUAL
+}
+enum Fuel {
+  PETROL
+  DIESEL
+  HYBRID
+  CNG
+}
+enum TripType {
+  SELF_DRIVE
+  WITH_DRIVER
+  AIRPORT_TRANSFER
+  WEDDING
+  OUTSTATION
+  MONTHLY
+}
+enum BookingStatus {
+  DRAFT
+  PENDING_PAYMENT
+  PENDING_VERIFICATION
+  CONFIRMED
+  ONGOING
+  COMPLETED
+  CANCELLED
+  EXPIRED
+  REJECTED
+}
+enum PaymentMethod {
+  JAZZCASH
+  EASYPAISA
+  CASH
+  BANK_TRANSFER
+  MOCK
+}
+enum PaymentStatus {
+  INITIATED
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+enum PaymentKind {
+  ADVANCE
+  BALANCE
+  DEPOSIT
+  REFUND
+  EXTRA_CHARGE
+}
+enum DocumentType {
+  CNIC_FRONT
+  CNIC_BACK
+  LICENCE_FRONT
+  LICENCE_BACK
+  PASSPORT
+  OTHER
+}
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PURGED
+}
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  HIDDEN
+}
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  role         Role
+  totpSecret   String?
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  auditLogs    AuditLog[]
+}
+
+model Vehicle {
+  id                     String         @id @default(cuid())
+  slug                   String         @unique
+  make                   String
+  model                  String
+  variant                String?
+  year                   Int
+  category               Category
+  transmission           Transmission
+  fuel                   Fuel
+  seats                  Int
+  largeBags              Int
+  colorEn                String
+  colorUr                String
+  plateNumber            String         @unique
+  descriptionEn          String
+  descriptionUr          String
+  features               String[]
+  selfDriveAllowed       Boolean        @default(false)
+  withDriverAllowed      Boolean        @default(true)
+  fuelIncludedWithDriver Boolean        @default(false)
+  selfDriveDaily         Int?
+  withDriverDaily        Int?
+  overtimeHourly         Int?
+  outstationDaily        Int?
+  airportTransfer        Int?
+  weddingBlock           Int?
+  monthlyRate            Int?
+  securityDeposit        Int?
+  kmLimitPerDay          Int?
+  extraKmRate            Int?
+  active                 Boolean        @default(true)
+  sortOrder              Int            @default(0)
+  photos                 VehiclePhoto[]
+  bookings               Booking[]
+  blocks                 VehicleBlock[]
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+}
+
+model VehiclePhoto {
+  id        String  @id @default(cuid())
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  url       String
+  altEn     String
+  altUr     String
+  sortOrder Int     @default(0)
+  isCover   Boolean @default(false)
+}
+
+model VehicleBlock {
+  id        String   @id @default(cuid())
+  vehicleId String
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  startsAt  DateTime
+  endsAt    DateTime
+  reason    String
+  createdBy String
+}
+
+model Driver {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String
+  cnicLast4 String
+  languages String[]
+  photoUrl  String?
+  active    Boolean   @default(true)
+  bookings  Booking[]
+}
+
+model Customer {
+  id          String             @id @default(cuid())
+  name        String
+  phone       String             @unique
+  email       String?
+  cnicHash    String?
+  cnicLast4   String?
+  isBlocked   Boolean            @default(false)
+  blockReason String?
+  notes       String?
+  bookings    Booking[]
+  documents   CustomerDocument[]
+  createdAt   DateTime           @default(now())
+}
+
+model Booking {
+  id              String                @id @default(cuid())
+  reference       String                @unique
+  status          BookingStatus         @default(DRAFT)
+  tripType        TripType
+  vehicleId       String
+  vehicle         Vehicle               @relation(fields: [vehicleId], references: [id])
+  customerId      String
+  customer        Customer              @relation(fields: [customerId], references: [id])
+  driverId        String?
+  driver          Driver?               @relation(fields: [driverId], references: [id])
+  startsAt        DateTime
+  endsAt          DateTime
+  pickupArea      String
+  pickupAddress   String
+  dropoffAddress  String?
+  flightNumber    String?
+  eventType       String?
+  destination     String?
+  decorationAddOn Boolean               @default(false)
+  locale          String                @default("en")
+  quoteSnapshot   Json
+  totalAmount     Int
+  advanceAmount   Int
+  depositAmount   Int                   @default(0)
+  paidAmount      Int                   @default(0)
+  payOnPickup     Boolean               @default(false)
+  holdExpiresAt   DateTime?
+  customerNotes   String?
+  internalNotes   String?
+  cancelledReason String?
+  payments        Payment[]
+  documents       CustomerDocument[]
+  review          Review?
+  statusHistory   BookingStatusChange[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([vehicleId, startsAt, endsAt])
+  @@index([status])
+}
+
+model BookingStatusChange {
+  id        String         @id @default(cuid())
+  bookingId String
+  booking   Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  from      BookingStatus?
+  to        BookingStatus
+  byAdminId String?
+  note      String?
+  at        DateTime       @default(now())
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  bookingId       String
+  booking         Booking       @relation(fields: [bookingId], references: [id])
+  kind            PaymentKind
+  method          PaymentMethod
+  status          PaymentStatus @default(INITIATED)
+  amount          Int
+  providerTxnRef  String?       @unique
+  providerPayload Json?
+  recordedById    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model CustomerDocument {
+  id         String         @id @default(cuid())
+  customerId String
+  customer   Customer       @relation(fields: [customerId], references: [id])
+  bookingId  String?
+  booking    Booking?       @relation(fields: [bookingId], references: [id])
+  type       DocumentType
+  storageKey String
+  status     DocumentStatus @default(PENDING)
+  reviewedBy String?
+  reviewNote String?
+  purgeAfter DateTime
+  createdAt  DateTime       @default(now())
+}
+
+model PricingRule {
+  id         String     @id @default(cuid())
+  name       String
+  startsOn   DateTime?
+  endsOn     DateTime?
+  minDays    Int?
+  tripTypes  TripType[]
+  vehicleIds String[]
+  percent    Int
+  priority   Int        @default(0)
+  active     Boolean    @default(true)
+}
+
+model Package {
+  id            String   @id @default(cuid())
+  service       TripType
+  slug          String   @unique
+  titleEn       String
+  titleUr       String
+  descriptionEn String
+  descriptionUr String
+  priceFrom     Int?
+  includesEn    String[]
+  includesUr    String[]
+  active        Boolean  @default(true)
+  sortOrder     Int      @default(0)
+}
+
+model Review {
+  id             String       @id @default(cuid())
+  bookingId      String?      @unique
+  booking        Booking?     @relation(fields: [bookingId], references: [id])
+  name           String
+  phone          String
+  area           String?
+  occasion       TripType?
+  rating         Int
+  ratingCar      Int?
+  ratingDriver   Int?
+  ratingBooking  Int?
+  body           String
+  locale         String
+  consentPublish Boolean
+  verified       Boolean      @default(false)
+  status         ReviewStatus @default(PENDING)
+  ownerReply     String?
+  createdAt      DateTime     @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  subject   String
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Faq {
+  id         String  @id @default(cuid())
+  questionEn String
+  questionUr String
+  answerEn   String
+  answerUr   String
+  scope      String  @default("general")
+  sortOrder  Int     @default(0)
+  active     Boolean @default(true)
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
+
+model AuditLog {
+  id       String    @id @default(cuid())
+  adminId  String
+  admin    AdminUser @relation(fields: [adminId], references: [id])
+  action   String
+  entity   String
+  entityId String
+  diff     Json?
+  ip       String?
+  at       DateTime  @default(now())
+}
